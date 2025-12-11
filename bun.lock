@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "json-schema-meta-type",
+      "dependencies": {
+        "json-schema-meta-type": "^1.0.0",
+      },
+    },
+  },
+  "packages": {
+    "json-schema-meta-type": ["json-schema-meta-type@1.0.0", "", {}, "sha512-bpZYR/rUq7eQ9A1javlP/sHXQWZ2MqIr2EV1UChKi9J91oQH2hqOMMNuhxdl0hgagnGMvcRLn0eKSHcKyjHp6g=="],
+  }
+}
