@@ -1,31 +1,32 @@
 {
-  "name": "openapi-schema-type",
-  "description": "OpenAPI Schema object type definition",
-  "version": "0.0.1",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/ww-k/openapi-schema-type.git"
-  },
-  "exports": {
-    ".": {
-      "types": "./index.d.ts",
-      "import": "./index.js",
-      "require": "./index.js"
+    "name": "openapi-schema-type",
+    "description": "OpenAPI Schema object type definition",
+    "version": "0.0.1",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/ww-k/openapi-schema-type.git"
     },
-    "./typings": "./typings/*.d.ts"
-  },
-  "main": "./index.js",
-  "types": "./index.d.ts",
-  "files": [
-    "index.js",
-    "index.d.ts",
-    "typings"
-  ],
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "license": "ISC",
-  "dependencies": {
-    "json-schema-meta-type": "^1.0.0"
-  }
+    "exports": {
+        ".": {
+            "types": "./index.d.ts",
+            "import": "./index.js",
+            "require": "./index.js"
+        },
+        "./typings": "./typings/*.d.ts"
+    },
+    "main": "./index.js",
+    "types": "./index.d.ts",
+    "type": "module",
+    "files": [
+        "index.js",
+        "index.d.ts",
+        "typings"
+    ],
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "license": "ISC",
+    "dependencies": {
+        "json-schema-meta-type": "^1.0.0"
+    }
 }

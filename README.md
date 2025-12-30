@@ -33,15 +33,14 @@ npm install openapi-schema-type
 
 ### 基本用法
 
-安装包后，类型定义会自动可用（通过 TypeScript 的类型声明文件）：
+安装包后，使用 ES6 模块语法导入需要的类型：
 
 ```typescript
-/// <reference types="openapi-schema-type" />
-
-// 或者在你的 tsconfig.json 中确保包含此包
+// 导入需要的类型
+import { InfoObject, SchemaObject, ReferenceObject, ComponentsObject } from "openapi-schema-type";
 
 // OpenAPI Schema 对象定义
-const userSchema: IOpenAPISpec32.SchemaObject = {
+const userSchema: SchemaObject = {
   title: "User",
   description: "用户信息模式",
   type: "object",
@@ -70,12 +69,14 @@ const userSchema: IOpenAPISpec32.SchemaObject = {
 
 ```typescript
 // 使用 $ref 引用
-const addressSchema: IOpenAPISpec32.SchemaObject | IOpenAPISpec32.ReferenceObject = {
+import { SchemaObject, ReferenceObject } from "openapi-schema-type";
+
+const addressSchema: SchemaObject | ReferenceObject = {
   $ref: "#/components/schemas/Address"
 };
 
 // 带有额外信息的引用对象
-const detailedRef: IOpenAPISpec32.ReferenceObject = {
+const detailedRef: ReferenceObject = {
   $ref: "#/components/schemas/User",
   summary: "用户引用",
   description: "引用用户模式定义"
@@ -85,8 +86,11 @@ const detailedRef: IOpenAPISpec32.ReferenceObject = {
 ### 高级示例
 
 ```typescript
+// 导入多个类型
+import { SchemaObject, ComponentsObject, InfoObject } from "openapi-schema-type";
+
 // 使用组合关键字
-const polymorphicSchema: IOpenAPISpec32.SchemaObject = {
+const polymorphicSchema: SchemaObject = {
   oneOf: [
     { type: "string" },
     { type: "number" },
@@ -100,7 +104,7 @@ const polymorphicSchema: IOpenAPISpec32.SchemaObject = {
 };
 
 // 使用扩展字段
-const extendedSchema: IOpenAPISpec32.SchemaObject = {
+const extendedSchema: SchemaObject = {
   type: "object",
   properties: {
     name: { type: "string" },
@@ -112,7 +116,7 @@ const extendedSchema: IOpenAPISpec32.SchemaObject = {
 };
 
 // 完整的组件定义示例
-const components: IOpenAPISpec32.ComponentsObject = {
+const components: ComponentsObject = {
   schemas: {
     User: {
       type: "object",
@@ -138,75 +142,76 @@ const components: IOpenAPISpec32.ComponentsObject = {
 };
 ```
 
-### 在 tsconfig.json 中配置
-
-确保你的 `tsconfig.json` 包含了类型定义：
-
-```json
-{
-  "compilerOptions": {
-    "types": ["openapi-schema-type"],
-    // 或者使用 typeRoots
-    "typeRoots": ["node_modules/@types", "node_modules"]
-  }
-}
-```
-
 ## API 文档
 
 ### 主要类型
 
-#### `IOpenAPISpec32.SchemaObject`
+包直接导出所有 OpenAPI 类型定义，无需使用命名空间：
 
-OpenAPI 3.2 规范中的 Schema 对象类型，基于 JSON Schema 2020-12，但排除了布尔值模式。
+#### `SchemaObject`
+
+OpenAPI 规范中的 Schema 对象类型，基于 JSON Schema 2020-12，但排除了布尔值模式。
 
 ```typescript
-namespace IOpenAPISpec32 {
-  export type SchemaObject = Exclude<JSONSchemaMeta202012, boolean>;
-}
+import { SchemaObject } from "openapi-schema-type";
+
+type SchemaObject = Exclude<JSONSchemaMeta202012, boolean>;
 ```
 
-#### `IOpenAPISpec32.ReferenceObject`
+#### `ReferenceObject`
 
 用于引用其他组件的引用对象类型。
 
 ```typescript
-namespace IOpenAPISpec32 {
-  export interface ReferenceObject {
-    $ref: string;
-    summary?: string;
-    description?: string;
-  }
+import { ReferenceObject } from "openapi-schema-type";
+
+interface ReferenceObject {
+  $ref: string;
+  summary?: string;
+  description?: string;
 }
 ```
 
-#### `IOpenAPISpec32.SpecificationExtensionKey`
+#### `SpecificationExtensionKey` 和 `SpecificationExtensions`
 
 OpenAPI 扩展字段的类型定义。
 
 ```typescript
-namespace IOpenAPISpec32 {
-  export type SpecificationExtensionKey = `x-${string}`;
-  export type SpecificationExtensions = Record<SpecificationExtensionKey, unknown>;
-}
+import { SpecificationExtensionKey, SpecificationExtensions } from "openapi-schema-type";
+
+type SpecificationExtensionKey = `x-${string}`;
+type SpecificationExtensions = Record<SpecificationExtensionKey, unknown>;
 ```
 
-### 全局可用的命名空间
+### 导出的类型
 
-安装包后，以下命名空间会全局可用：
+安装包后，可以通过 ES6 模块导入以下类型：
 
-- `IOpenAPISpec32`: OpenAPI 3.2 规范的完整类型定义
-- `IOpenAPISpec31`: OpenAPI 3.1 规范的类型定义（如果可用）
-
-这些类型通过 TypeScript 的类型声明文件自动加载，无需显式导入。
-
-### 基础类型
-
-- `SpecificationExtensions`: OpenAPI 扩展字段的类型
-- `ReferenceObject`: 引用对象类型
 - `SchemaObject`: Schema 对象类型
+- `ReferenceObject`: 引用对象类型
+- `InfoObject`: Info 对象类型
+- `ComponentsObject`: Components 对象类型
+- `PathsObject`: Paths 对象类型
+- `OperationObject`: Operation 对象类型
+- `ParameterObject`: Parameter 对象类型
+- `RequestBodyObject`: RequestBody 对象类型
+- `ResponseObject`: Response 对象类型
+- `ResponsesObject`: Responses 对象类型
+- `MediaTypeObject`: MediaType 对象类型
+- `EncodingObject`: Encoding 对象类型
+- `ExampleObject`: Example 对象类型
+- `LinkObject`: Link 对象类型
+- `HeaderObject`: Header 对象类型
+- `SecuritySchemeObject`: SecurityScheme 对象类型
+- `SecurityRequirementObject`: SecurityRequirement 对象类型
+- `TagObject`: Tag 对象类型
+- `ExternalDocumentationObject`: ExternalDocumentation 对象类型
+- `ServerObject`: Server 对象类型
+- `ServerVariableObject`: ServerVariable 对象类型
+- `CallbacksObject`: Callbacks 对象类型
+- `SpecificationExtensions`: OpenAPI 扩展字段类型
 - `MapOfString`: 字符串映射类型
-- `Discriminator`: 多态类型的鉴别器类型
+- `OpenAPIDocument`: 完整的 OpenAPI 文档类型
 
 ## 版本支持
 
